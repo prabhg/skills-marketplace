@@ -44,3 +44,32 @@ When reporting information to me, be extremely concise, and sacrifice grammar fo
   fields, tables, API operations, policy objects, placeholders, "not built" seams or open decisions for it.
   Move or build only what is needed today; record at most one sentence of rationale. Situations change, and
   unused structure is cost.
+
+## Model choice for agents and sessions
+
+The top Claude tier (Fable, or any tier above Opus) has a small weekly allowance. Spend it only where
+its weight changes the result. Nothing runs on it by default: not a subagent, not a nested session, not
+a cloud session.
+
+Default split. It is a guide, not a fixed scheme: pick the cheapest tier that can do the job well.
+
+| Tier | Use it for |
+|---|---|
+| Fable (top tier) | Planning, leading research, critique and review of plans, review of high-risk code (money, security, data loss). Few, short, read-and-judge jobs. Never building, searching, reading files or watching jobs. |
+| Opus (medium or high effort) | Building from a clear plan; code review. |
+| Sonnet | Writing code from a clear ticket; routine fixes, tests, docs. |
+| Haiku | Reading files, searching, fetching web pages, watching builds and jobs, cleanup chores. |
+
+- **Name the model and effort on every dispatch**: subagent, nested session, workflow agent, cloud
+  session. A dispatch without a model inherits the parent's, and a fork always does; a top-tier session
+  that dispatches without naming a cheaper model has broken this rule.
+- Once the plan and tickets are clear, a top-tier session stops doing the work itself: it hands the
+  build to Opus / Sonnet, the reading to Haiku, and only judges what comes back.
+- Move a task up a tier only after the cheaper tier failed on it, or when it is clearly beyond that
+  tier. Say why in one line.
+- A brief to another session (local or cloud) names its model and tells it to follow this rule for
+  its own subagents.
+- A session that finds itself on the top tier with build work says so in its first reply and
+  delegates the build to cheaper subagents.
+- Tell the owner before top-tier use in one piece of work grows large (many agents, a long
+  unattended run).
